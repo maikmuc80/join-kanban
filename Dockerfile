@@ -13,7 +13,10 @@ COPY . .
 RUN npm run build
 
 # Stufe 2: statisch ausliefern
-FROM nginx:1.29-alpine AS runtime
+# Stabiler Zweig 1.30 mit den Sicherheitsfixes vom Dezember 2026; apk upgrade holt
+# Alpine-Pakete nach, die neuer sind als das Basis-Image.
+FROM nginx:1.30-alpine AS runtime
+RUN apk upgrade --no-cache
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/join-project/browser /usr/share/nginx/html
